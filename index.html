@@ -1,105 +1,31 @@
-<!doctype html>
-<html lang="vi">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Blog của Tên Bạn</title>
-<meta name="description" content="Ghi chép cá nhân của Tên Bạn.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,600;0,700;1,400&display=swap">
-<style>
-  :root { --bg:#eef3f1; --ink:#14302b; --soft:#4d655f; --line:#c5d3ce; --accent:#b3261e; color-scheme:light; }
-  @media (prefers-color-scheme:dark) { :root { --bg:#10211e; --ink:#e4eeea; --soft:#a3b8b1; --line:#2d4540; --accent:#ff9d8f; color-scheme:dark; } }
-  * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--ink); font:400 1.0625rem/1.75 "Be Vietnam Pro",system-ui,sans-serif; }
-  .wrap { max-width:43rem; margin:0 auto; padding-inline:1.25rem; }
-  a { color:inherit; text-underline-offset:.2em; }
-  a:hover { color:var(--accent); }
-  :focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
-  header { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.5rem 1.5rem; padding-top:1.75rem; }
-  header a { text-decoration:none; }
-  .name { font-weight:700; }
-  nav { display:flex; gap:1.25rem; color:var(--soft); }
-  nav a[aria-current] { color:var(--ink); text-decoration:underline; }
-  main { padding-top:4.5rem; padding-bottom:5rem; min-height:75vh; }
-  h1 { font-size:clamp(2rem,1.4rem + 3vw,3.1rem); line-height:1.2; letter-spacing:-.02em; margin:0 0 1rem; text-wrap:balance; }
-  h2 { font-size:1.3rem; line-height:1.4; margin:2.25rem 0 .5rem; }
-  p { margin:0 0 1.2rem; }
-  .lead, time { color:var(--soft); }
-  .lead { max-width:34rem; }
-  #list { list-style:none; margin:3.5rem 0 0; padding:0; }
-  #list a { display:grid; grid-template-columns:7rem 1fr; gap:.25rem 1.25rem; padding:1.35rem 0; border-top:1px solid var(--line); text-decoration:none; }
-  #list strong { display:block; font-size:1.2rem; line-height:1.4; }
-  #list span span { color:var(--soft); }
-  time { font-size:.95rem; font-variant-numeric:tabular-nums; }
-  article time { display:block; margin-bottom:.6rem; }
-  article img { max-width:100%; height:auto; }
-  footer { border-top:1px solid var(--line); color:var(--soft); padding-top:1.5rem; padding-bottom:2.5rem; font-size:.95rem; }
-  @media (max-width:32rem) { #list a { grid-template-columns:1fr; } main { padding-top:3rem; } }
-</style>
-</head>
-<body>
-<header class="wrap">
-  <a class="name" href="#">Tên Bạn</a>
-  <nav><a href="#">Bài viết</a><a href="#gioi-thieu">Giới thiệu</a></nav>
-</header>
+---
+layout: default
+body_class: home
+---
+<section class="hero">
+  <h1>{{ site.hero }}</h1>
+  <p class="tagline">{{ site.tagline }}</p>
+  <div class="breath" aria-hidden="true">
+    <span class="dot"></span>
+    <span class="cue"><span class="in">hít vào</span><span class="out">thở ra</span></span>
+  </div>
+</section>
 
-<main class="wrap">
-  <!-- TRANG CHỦ: danh sách bài tự tạo từ các bài viết bên dưới -->
-  <section id="home">
-    <h1>Chào bạn, mình là Tên Bạn.</h1>
-    <p class="lead">Đây là nơi mình ghi lại những điều đang học, đang làm và những chuyến đi.</p>
-    <ul id="list"></ul>
-  </section>
-
-  <!-- GIỚI THIỆU -->
-  <section id="gioi-thieu" hidden>
-    <h1>Giới thiệu</h1>
-    <p>Viết vài dòng về bạn ở đây: bạn làm gì, thích gì, và blog này nói về chuyện gì.</p>
-    <p>Liên hệ: <a href="mailto:email@example.com">email@example.com</a></p>
-  </section>
-
-  <!-- BÀI VIẾT: muốn thêm bài, chép nguyên một khối <article>, đổi id, ngày, tóm tắt và nội dung. Bài mới đặt trên cùng. -->
-  <article id="bai-dau-tien" data-date="2026-12-22" data-summary="Vì sao mình mở blog và sẽ viết gì ở đây." hidden>
-    <h1>Bài viết đầu tiên</h1>
-    <p>Đây là bài mẫu. Bạn thay đoạn này bằng nội dung của mình.</p>
-    <h2>Tiêu đề nhỏ</h2>
-    <p>Mỗi đoạn văn nằm trong một thẻ p. Bạn có thể chèn <a href="https://example.com">liên kết</a>, chữ <strong>đậm</strong> hoặc <em>nghiêng</em>.</p>
-  </article>
-
-  <article id="mot-ngay-cuoi-tuan" data-date="2026-12-20" data-summary="Bài mẫu cho kiểu nhật ký ngắn." hidden>
-    <h1>Một ngày cuối tuần</h1>
-    <p>Đây là bài mẫu thứ hai, để bạn thấy danh sách trông ra sao khi có nhiều bài.</p>
-  </article>
-</main>
-
-<footer class="wrap">© 2026 Tên Bạn</footer>
-
-<script>
-(function () {
-  var articles = [].slice.call(document.querySelectorAll("article")), list = document.getElementById("list");
-  var pages = [].slice.call(document.querySelectorAll("main > section, main > article")), siteTitle = document.title;
-  articles.forEach(function (a) {
-    var day = a.dataset.date.split("-").reverse().join("/"), title = a.querySelector("h1").textContent;
-    function time() { var t = document.createElement("time"); t.dateTime = a.dataset.date; t.textContent = day; return t; }
-    a.prepend(time());
-    var li = document.createElement("li"), link = document.createElement("a"), box = document.createElement("span");
-    var s = document.createElement("strong"), sum = document.createElement("span");
-    link.href = "#" + a.id; s.textContent = title; sum.textContent = a.dataset.summary || "";
-    box.append(s, sum); link.append(time(), box); li.append(link); list.append(li);
-  });
-  function show() {
-    var id = decodeURIComponent(location.hash.slice(1));
-    var page = pages.find(function (p) { return p.id === id; }) || pages[0];
-    pages.forEach(function (p) { p.hidden = p !== page; });
-    document.title = page.id === "home" ? siteTitle : page.querySelector("h1").textContent + " | " + siteTitle;
-    document.querySelectorAll("nav a").forEach(function (a) {
-      var on = a.getAttribute("href") === (page.id === "gioi-thieu" ? "#gioi-thieu" : "#");
-      if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
-    });
-    scrollTo(0, 0);
-  }
-  addEventListener("hashchange", show); show();
-})();
-</script>
-</body>
-</html>
+<section class="list" aria-labelledby="gan-day">
+  <h2 id="gan-day" class="label">Gần đây</h2>
+  {% if site.posts.size == 0 %}
+  <p class="empty">Chưa có bài viết nào. Bài đầu tiên sẽ xuất hiện ở đây.</p>
+  {% else %}
+  <ol class="posts">
+    {% for post in site.posts %}
+    <li style="--i: {{ forloop.index0 }}">
+      <a href="{{ post.url | relative_url }}">
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d" }} tháng {{ post.date | date: "%-m" }}, {{ post.date | date: "%Y" }}</time>
+        <h3>{{ post.title }}</h3>
+        <p>{{ post.description | default: post.excerpt | strip_html | normalize_whitespace | truncate: 150 }}</p>
+      </a>
+    </li>
+    {% endfor %}
+  </ol>
+  {% endif %}
+</section>

@@ -1,0 +1,29 @@
+---
+layout: default
+---
+{% assign words = content | strip_html | number_of_words %}
+<article class="post">
+  <header class="post-head">
+    <p class="meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d" }} tháng {{ page.date | date: "%-m" }}, {{ page.date | date: "%Y" }}</time>
+      <span aria-hidden="true">·</span>
+      <span>{{ words | divided_by: 220 | plus: 1 }} phút đọc</span>
+    </p>
+    <h1>{{ page.title }}</h1>
+    {% if page.description %}<p class="lede">{{ page.description }}</p>{% endif %}
+  </header>
+
+  <div class="prose">
+{{ content }}
+  </div>
+</article>
+
+<nav class="post-nav" aria-label="Bài khác">
+  {% if page.previous %}
+  <a class="prev" href="{{ page.previous.url | relative_url }}"><span>Bài trước</span>{{ page.previous.title }}</a>
+  {% endif %}
+  {% if page.next %}
+  <a class="next" href="{{ page.next.url | relative_url }}"><span>Bài sau</span>{{ page.next.title }}</a>
+  {% endif %}
+</nav>
+<p class="back"><a href="{{ '/' | relative_url }}">← Tất cả bài viết</a></p>

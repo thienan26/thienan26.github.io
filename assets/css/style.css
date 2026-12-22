@@ -1,0 +1,224 @@
+/* ==========================================================
+   Thiên An — một blog tĩnh lặng
+   Màu sắc và font chữ nằm ở :root, đổi một chỗ là đổi cả trang.
+   ========================================================== */
+
+:root {
+  --bg: #fbfaf8;
+  --surface: #ffffff;
+  --ink: #1d1d1f;
+  --ink-2: #57575c;
+  --ink-3: #8a8a8f;
+  --line: rgba(29, 29, 31, 0.09);
+  --accent: #5d7363;          /* xanh rêu dịu */
+  --accent-soft: #e9eee8;
+
+  --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", system-ui, sans-serif;
+  --serif: "New York", ui-serif, "Literata", Georgia, serif;
+
+  --measure: 40rem;
+  --gutter: clamp(1.25rem, 5vw, 2.5rem);
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f0f10;
+    --surface: #18181a;
+    --ink: #f2f2f4;
+    --ink-2: #a8a8ad;
+    --ink-3: #6f6f75;
+    --line: rgba(255, 255, 255, 0.1);
+    --accent: #9db5a3;
+    --accent-soft: #1e2620;
+    color-scheme: dark;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  animation: arrive 0.9s var(--ease) both;
+}
+
+::selection { background: var(--accent-soft); color: var(--ink); }
+
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+
+.skip {
+  position: absolute; left: -999px; top: 0.75rem;
+  background: var(--ink); color: var(--bg); padding: 0.5rem 0.9rem; border-radius: 8px; text-decoration: none;
+}
+.skip:focus { left: 0.75rem; }
+
+.wrap { max-width: calc(var(--measure) + var(--gutter) * 2); margin-inline: auto; padding-inline: var(--gutter); }
+
+/* ---------- đầu trang ---------- */
+.site-header {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem 2rem; flex-wrap: wrap;
+  padding-top: 2rem; padding-bottom: 1rem;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  text-decoration: none; font-weight: 600; font-size: 1rem; letter-spacing: -0.01em;
+}
+.brand .ring { width: 1.15rem; height: 1.15rem; color: var(--accent); }
+.nav { display: flex; gap: 1.6rem; font-size: 0.9375rem; }
+.nav a { color: var(--ink-3); text-decoration: none; transition: color 0.3s var(--ease); }
+.nav a:hover, .nav a[aria-current] { color: var(--ink); }
+
+/* ---------- trang chủ ---------- */
+.hero { padding: clamp(4.5rem, 14vh, 9rem) 0 clamp(3.5rem, 10vh, 6rem); }
+.hero h1 {
+  margin: 0;
+  font-size: clamp(2.6rem, 1.6rem + 4.2vw, 4.25rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.tagline {
+  margin: 1.1rem 0 0;
+  max-width: 30rem;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(1.15rem, 1rem + 0.6vw, 1.4rem);
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+/* một hơi thở chậm: 4 giây vào, 4 giây ra */
+.breath { display: flex; align-items: center; gap: 0.9rem; margin-top: 2.75rem; color: var(--ink-3); font-size: 0.875rem; letter-spacing: 0.02em; }
+.breath .dot {
+  width: 0.7rem; height: 0.7rem; border-radius: 50%;
+  background: var(--accent); opacity: 0.55;
+  animation: breathe 8s ease-in-out infinite;
+}
+.breath .cue { position: relative; display: inline-block; min-width: 5rem; height: 1.4em; }
+.breath .cue span { position: absolute; left: 0; top: 0; white-space: nowrap; }
+.breath .in { animation: cue-in 8s ease-in-out infinite; }
+.breath .out { animation: cue-out 8s ease-in-out infinite; }
+
+.label {
+  margin: 0 0 0.5rem;
+  font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.04em;
+  color: var(--ink-3);
+}
+
+.posts { list-style: none; margin: 0; padding: 0; }
+.posts li {
+  border-top: 1px solid var(--line);
+  animation: rise 0.8s var(--ease) both;
+  animation-delay: calc(0.15s + var(--i, 0) * 0.07s);
+}
+.posts li:last-child { border-bottom: 1px solid var(--line); }
+.posts a { display: block; padding: 2rem 0 2.1rem; text-decoration: none; }
+.posts time { font-size: 0.8125rem; color: var(--ink-3); letter-spacing: 0.01em; font-variant-numeric: tabular-nums; }
+.posts h3 {
+  margin: 0.45rem 0 0.4rem;
+  font-size: clamp(1.3rem, 1.1rem + 0.7vw, 1.6rem);
+  font-weight: 600; line-height: 1.3; letter-spacing: -0.022em;
+  transition: color 0.35s var(--ease);
+}
+.posts p { margin: 0; color: var(--ink-2); line-height: 1.65; max-width: 34rem; }
+.posts a:hover h3 { color: var(--accent); }
+.empty { color: var(--ink-3); padding: 2rem 0; }
+
+/* ---------- bài viết ---------- */
+.post-head { padding: clamp(3.5rem, 10vh, 6rem) 0 2.5rem; }
+.meta { margin: 0 0 1rem; display: flex; gap: 0.5rem; flex-wrap: wrap; font-size: 0.875rem; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.post-head h1 {
+  margin: 0;
+  font-size: clamp(2.1rem, 1.4rem + 3vw, 3.2rem);
+  font-weight: 600; line-height: 1.16; letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.lede {
+  margin: 1.1rem 0 0;
+  font-family: var(--serif); font-style: italic; font-weight: 300;
+  font-size: 1.3rem; line-height: 1.6; color: var(--ink-2);
+}
+
+.prose { font-size: 1.1875rem; line-height: 1.8; }
+.prose > :first-child { margin-top: 0; }
+.prose p { margin: 0 0 1.45em; }
+.prose h2 { margin: 2.6em 0 0.7em; font-size: 1.5rem; font-weight: 600; line-height: 1.3; letter-spacing: -0.02em; }
+.prose h3 { margin: 2.2em 0 0.6em; font-size: 1.2rem; font-weight: 600; line-height: 1.35; letter-spacing: -0.012em; }
+.prose a { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 0.22em; transition: color 0.3s var(--ease); }
+.prose a:hover { color: var(--accent); }
+.prose strong { font-weight: 600; }
+.prose ul, .prose ol { margin: 0 0 1.45em; padding-left: 1.3em; }
+.prose li { margin: 0.35em 0; padding-left: 0.2em; }
+.prose li::marker { color: var(--ink-3); }
+.prose blockquote {
+  margin: 2.2em 0; padding: 0 0 0 1.3em;
+  border-left: 2px solid var(--accent);
+  font-family: var(--serif); font-style: italic; font-weight: 300;
+  font-size: 1.35rem; line-height: 1.6; color: var(--ink-2);
+}
+.prose blockquote p { margin: 0 0 0.6em; }
+.prose blockquote p:last-child { margin: 0; }
+.prose hr { border: 0; margin: 3em 0; text-align: center; height: auto; }
+.prose hr::before { content: "·  ·  ·"; white-space: pre; color: var(--ink-3); letter-spacing: 0.4em; }
+.prose img { display: block; max-width: 100%; height: auto; margin: 2.2em auto; border-radius: 14px; }
+.prose figure { margin: 2.2em 0; }
+.prose figcaption, .prose img + em { display: block; margin-top: -1.4em; font-size: 0.875rem; color: var(--ink-3); text-align: center; }
+.prose code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.85em; background: var(--accent-soft); padding: 0.12em 0.4em; border-radius: 6px; }
+.prose pre { overflow-x: auto; padding: 1.1rem 1.25rem; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; font-size: 0.9rem; line-height: 1.6; }
+.prose pre code { background: none; padding: 0; }
+
+.post-nav {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+  margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--line);
+}
+.post-nav a { display: block; text-decoration: none; font-weight: 500; line-height: 1.45; letter-spacing: -0.01em; transition: color 0.3s var(--ease); }
+.post-nav a:hover { color: var(--accent); }
+.post-nav span { display: block; margin-bottom: 0.3rem; font-size: 0.8125rem; font-weight: 400; color: var(--ink-3); }
+.post-nav .next { grid-column: 2; text-align: right; }
+.back { margin: 3rem 0 0; font-size: 0.9375rem; }
+.back a { color: var(--ink-3); text-decoration: none; transition: color 0.3s var(--ease); }
+.back a:hover { color: var(--ink); }
+
+/* ---------- chân trang ---------- */
+.site-footer {
+  display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+  margin-top: clamp(5rem, 14vh, 8rem); padding-top: 2rem; padding-bottom: 3rem;
+  font-size: 0.8125rem; color: var(--ink-3);
+}
+.site-footer p { margin: 0; }
+.quiet { font-family: var(--serif); font-style: italic; }
+
+/* ---------- chuyển động nhẹ ---------- */
+@keyframes arrive { from { opacity: 0; } to { opacity: 1; } }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes breathe { 0%, 100% { transform: scale(1); opacity: 0.45; } 50% { transform: scale(1.9); opacity: 0.8; } }
+@keyframes cue-in { 0%, 40% { opacity: 1; } 50%, 90% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes cue-out { 0%, 40% { opacity: 0; } 50%, 90% { opacity: 1; } 100% { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .breath .out { display: none; }
+}
+
+@media (max-width: 34rem) {
+  .post-nav { grid-template-columns: 1fr; }
+  .post-nav .next { grid-column: 1; text-align: left; }
+  .prose { font-size: 1.125rem; }
+}

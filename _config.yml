@@ -1,0 +1,33 @@
+# ===== Thông tin blog: sửa các dòng này =====
+title: "Thiên An"
+tagline: "Những ghi chép chậm rãi về sống, thở và lắng nghe."
+description: "Blog nhỏ của Thiên An: viết chậm, sống chậm."
+author: "Thiên An"
+hero: "Chậm lại một chút."
+
+# Repository GitHub chứa blog (dùng cho trang Viết bài)
+github_repo: "thienan26/thienan26.github.io"
+github_branch: "main"
+
+# ===== Cài đặt kỹ thuật: thường không cần sửa =====
+url: "https://thienan26.github.io"
+baseurl: ""
+lang: vi
+timezone: Asia/Ho_Chi_Minh
+permalink: /bai-viet/:title/
+markdown: kramdown
+kramdown:
+  input: GFM
+exclude:
+  - README.md
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+  - scope:
+      path: ""
+      type: pages
+    values:
+      layout: page

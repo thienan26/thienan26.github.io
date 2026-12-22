@@ -1,0 +1,330 @@
+---
+layout: default
+title: "Viết bài"
+permalink: /viet-bai/
+noindex: true
+body_class: editor-page
+---
+<style>
+  .editor { padding: clamp(2.5rem, 7vh, 4rem) 0 0; }
+  .ed-top { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 2.25rem; }
+  .ed-top h1 { margin: 0; font-size: 1rem; font-weight: 600; letter-spacing: -0.01em; }
+  .ed-top .status { font-size: 0.8125rem; color: var(--ink-3); }
+  .ghost { background: none; border: 0; padding: 0; font: inherit; font-size: 0.875rem; color: var(--ink-3); text-decoration: none; cursor: pointer; transition: color .3s var(--ease); }
+  .ghost:hover { color: var(--ink); }
+
+  .field { display: block; width: 100%; border: 0; background: transparent; color: var(--ink); font-family: var(--sans); padding: 0; resize: none; }
+  .field::placeholder { color: var(--ink-3); opacity: .7; }
+  .field:focus { outline: none; }
+  #title { font-size: clamp(2rem, 1.4rem + 2.6vw, 2.9rem); font-weight: 600; line-height: 1.18; letter-spacing: -0.03em; }
+  #desc { margin-top: 1rem; font-family: var(--serif); font-style: italic; font-weight: 300; font-size: 1.25rem; line-height: 1.6; color: var(--ink-2); }
+  .row { display: flex; align-items: center; gap: .75rem 1.5rem; flex-wrap: wrap; margin: 1.5rem 0 0; font-size: .875rem; color: var(--ink-3); }
+  .row input[type=datetime-local] { font: inherit; color: var(--ink-2); background: transparent; border: 1px solid var(--line); border-radius: 8px; padding: .3rem .55rem; }
+
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: .5rem 1rem; flex-wrap: wrap; margin: 2.25rem 0 0; padding: .6rem 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .tools { display: flex; gap: .15rem; flex-wrap: wrap; }
+  .tools button { min-width: 2.25rem; height: 2.1rem; padding: 0 .55rem; border: 0; border-radius: 8px; background: none; color: var(--ink-2); font: inherit; font-size: .9rem; cursor: pointer; transition: background-color .25s var(--ease), color .25s var(--ease); }
+  .tools button:hover { background: var(--accent-soft); color: var(--ink); }
+  .tools .b { font-weight: 700; } .tools .i { font-family: var(--serif); font-style: italic; }
+  .views { display: flex; gap: 1.1rem; font-size: .875rem; }
+  .views button { background: none; border: 0; padding: .25rem 0; font: inherit; color: var(--ink-3); cursor: pointer; border-bottom: 1px solid transparent; }
+  .views button[aria-pressed=true] { color: var(--ink); border-bottom-color: var(--ink); }
+
+  #body { min-height: 22rem; margin-top: 1.75rem; font-size: 1.125rem; line-height: 1.8; }
+  #preview { margin-top: 1.75rem; min-height: 22rem; }
+  #preview .placeholder { color: var(--ink-3); }
+
+  .foot { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+  .count { font-size: .8125rem; color: var(--ink-3); }
+  .acts { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; }
+  .primary { border: 0; border-radius: 999px; padding: .75rem 1.5rem; background: var(--ink); color: var(--bg); font: inherit; font-size: .9375rem; font-weight: 500; cursor: pointer; transition: opacity .3s var(--ease), transform .3s var(--ease); }
+  .primary:hover { opacity: .86; }
+  .primary:active { transform: scale(.98); }
+
+  .notice { margin-top: 1.5rem; padding: 1.1rem 1.25rem; border-radius: 14px; background: var(--accent-soft); font-size: .9375rem; line-height: 1.65; }
+  .notice b { font-weight: 600; }
+  .notice ol { margin: .5rem 0 0; padding-left: 1.2rem; }
+  .notice a { text-decoration: underline; text-underline-offset: .2em; }
+
+  .published { margin-top: 4.5rem; }
+  .published ul { list-style: none; margin: 0; padding: 0; }
+  .published li { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: .9rem 0; border-top: 1px solid var(--line); }
+  .published li:last-child { border-bottom: 1px solid var(--line); }
+  .published .t { min-width: 0; }
+  .published .t a { text-decoration: none; font-weight: 500; letter-spacing: -.01em; }
+  .published .t small { display: block; color: var(--ink-3); font-size: .8125rem; margin-top: .15rem; }
+  .published .links { display: flex; gap: 1rem; flex: none; font-size: .875rem; }
+  .help { margin-top: 3.5rem; font-size: .875rem; line-height: 1.7; color: var(--ink-3); }
+  .help summary { cursor: pointer; color: var(--ink-2); }
+  .help code { font-size: .85em; background: var(--accent-soft); padding: .1em .35em; border-radius: 5px; }
+</style>
+
+<section class="editor">
+  <div class="ed-top">
+    <h1 id="mode">Bài mới</h1>
+    <div class="acts">
+      <span class="status" id="status" role="status" aria-live="polite"></span>
+      <button type="button" class="ghost" id="newPost">Bắt đầu bài mới</button>
+    </div>
+  </div>
+
+  <textarea id="title" class="field" rows="1" placeholder="Tiêu đề bài viết" aria-label="Tiêu đề"></textarea>
+  <textarea id="desc" class="field" rows="1" placeholder="Một câu tóm tắt nhẹ nhàng (không bắt buộc)" aria-label="Tóm tắt"></textarea>
+  <div class="row">
+    <label>Ngày đăng <input type="datetime-local" id="date"></label>
+    <span id="fileName"></span>
+  </div>
+
+  <div class="bar">
+    <div class="tools" role="toolbar" aria-label="Định dạng">
+      <button type="button" class="b" data-do="bold" title="Chữ đậm (Ctrl+B)">B</button>
+      <button type="button" class="i" data-do="italic" title="Chữ nghiêng (Ctrl+I)">I</button>
+      <button type="button" data-do="h2" title="Tiêu đề nhỏ">Tiêu đề</button>
+      <button type="button" data-do="quote" title="Trích dẫn">Trích dẫn</button>
+      <button type="button" data-do="list" title="Danh sách">Danh sách</button>
+      <button type="button" data-do="link" title="Chèn liên kết (Ctrl+K)">Liên kết</button>
+      <button type="button" data-do="image" title="Chèn ảnh">Ảnh</button>
+      <button type="button" data-do="hr" title="Đường ngắt đoạn">· · ·</button>
+    </div>
+    <div class="views">
+      <button type="button" id="vWrite" aria-pressed="true">Viết</button>
+      <button type="button" id="vPreview" aria-pressed="false">Xem trước</button>
+    </div>
+  </div>
+
+  <textarea id="body" class="field" placeholder="Bắt đầu viết ở đây…&#10;&#10;Mỗi đoạn văn cách nhau một dòng trống." aria-label="Nội dung"></textarea>
+  <div id="preview" class="prose" hidden></div>
+
+  <div class="foot">
+    <span class="count" id="count">0 chữ</span>
+    <div class="acts">
+      <button type="button" class="ghost" id="download">Tải file về máy</button>
+      <button type="button" class="primary" id="publish">Đăng bài</button>
+    </div>
+  </div>
+  <div class="notice" id="notice" hidden></div>
+
+  <section class="published" aria-labelledby="da-dang">
+    <h2 class="label" id="da-dang">Bài đã đăng</h2>
+    <ul id="postList"></ul>
+  </section>
+
+  <details class="help">
+    <summary>Hướng dẫn nhanh</summary>
+    <p><b>Đăng bài mới:</b> viết xong, bấm <b>Đăng bài</b>. Trang GitHub sẽ mở ra với nội dung đã điền sẵn, bạn chỉ cần bấm <b>Commit changes</b>. Khoảng 1–2 phút sau bài sẽ xuất hiện trên blog.</p>
+    <p><b>Sửa bài cũ:</b> ở mục "Bài đã đăng", bấm <b>Sửa</b> để mở bài vào trình soạn thảo, chỉnh xong bấm <b>Cập nhật bài</b>.</p>
+    <p><b>Chèn ảnh:</b> <a id="uploadImg" href="#" target="_blank" rel="noopener">tải ảnh lên thư mục ảnh</a> trên GitHub, rồi bấm nút <b>Ảnh</b> và thay <code>ten-anh.jpg</code> bằng tên file của bạn.</p>
+    <p><b>Bản nháp</b> được tự lưu trong trình duyệt này. Trang này không hiện trong menu, bạn có thể lưu lại địa chỉ để dùng khi cần.</p>
+  </details>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js" defer></script>
+<script>
+(function () {
+  "use strict";
+  var REPO = {{ site.github_repo | jsonify }}, BRANCH = {{ site.github_branch | default: "main" | jsonify }};
+  var POSTS = [{% for p in site.posts %}{ "title": {{ p.title | jsonify }}, "date": {{ p.date | date: "%Y-%m-%d" | jsonify }}, "path": {{ p.path | jsonify }}, "url": {{ p.url | relative_url | jsonify }} }{% unless forloop.last %},{% endunless %}{% endfor %}];
+  var GH = "https://github.com/" + REPO;
+  var KEY = "blog-zen-draft";
+  function $(id) { return document.getElementById(id); }
+  var title = $("title"), desc = $("desc"), date = $("date"), body = $("body"), preview = $("preview"), notice = $("notice"), statusEl = $("status");
+  var editing = null;   /* đường dẫn file khi đang sửa bài cũ */
+
+  $("uploadImg").href = GH + "/upload/" + BRANCH + "/assets/anh";
+
+  /* ---------- tiện ích ---------- */
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function localInput(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + "T" + pad(d.getHours()) + ":" + pad(d.getMinutes()); }
+  function offset(d) { var m = -d.getTimezoneOffset(), s = m >= 0 ? "+" : "-"; m = Math.abs(m); return s + pad(Math.floor(m / 60)) + pad(m % 60); }
+  function slugify(s) {
+    s = (s || "").toLowerCase().replace(/đ/g, "d").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    s = s.replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60).replace(/-+$/g, "");
+    return s || "bai-viet";
+  }
+  function grow(el) { el.style.height = "auto"; el.style.height = el.scrollHeight + "px"; }
+  function say(t) { statusEl.textContent = t; }
+
+  function fileName() {
+    if (editing) return editing;
+    var d = date.value ? date.value.slice(0, 10) : localInput(new Date()).slice(0, 10);
+    return "_posts/" + d + "-" + slugify(title.value) + ".md";
+  }
+  function build() {
+    var d = date.value ? new Date(date.value) : new Date();
+    var stamp = localInput(d).replace("T", " ") + ":00 " + offset(d);
+    var fm = "---\ntitle: " + JSON.stringify(title.value.trim() || "Không tiêu đề") + "\ndate: " + stamp + "\n";
+    if (desc.value.trim()) fm += "description: " + JSON.stringify(desc.value.trim()) + "\n";
+    return fm + "---\n\n" + body.value.replace(/\s+$/, "") + "\n";
+  }
+
+  /* ---------- trạng thái & nháp ---------- */
+  function refresh() {
+    $("fileName").textContent = fileName().replace("_posts/", "");
+    var words = (body.value.match(/\S+/g) || []).length;
+    $("count").textContent = words + " chữ · khoảng " + Math.max(1, Math.ceil(words / 220)) + " phút đọc";
+    $("mode").textContent = editing ? "Đang sửa bài" : "Bài mới";
+    $("publish").textContent = editing ? "Cập nhật bài" : "Đăng bài";
+  }
+  var saveTimer = 0;
+  function save() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(function () {
+      try { localStorage.setItem(KEY, JSON.stringify({ t: title.value, d: desc.value, at: date.value, b: body.value, e: editing })); say("Đã lưu nháp"); } catch (e) {}
+    }, 600);
+  }
+  function load() {
+    var s = null; try { s = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) {}
+    if (s) { title.value = s.t || ""; desc.value = s.d || ""; date.value = s.at || localInput(new Date()); body.value = s.b || ""; editing = s.e || null; }
+    else date.value = localInput(new Date());
+    [title, desc, body].forEach(grow); refresh();
+  }
+  [title, desc, body].forEach(function (el) {
+    el.addEventListener("input", function () { grow(el); refresh(); save(); if (!preview.hidden) render(); });
+  });
+  [title, desc].forEach(function (el) { el.addEventListener("keydown", function (e) { if (e.key === "Enter") e.preventDefault(); }); });
+  date.addEventListener("change", function () { refresh(); save(); });
+
+  $("newPost").addEventListener("click", function () {
+    if ((title.value || body.value) && !confirm("Xoá nội dung đang soạn để bắt đầu bài mới?")) return;
+    editing = null; title.value = desc.value = body.value = ""; date.value = localInput(new Date());
+    [title, desc, body].forEach(grow); notice.hidden = true; refresh(); save(); title.focus();
+  });
+
+  /* ---------- thanh công cụ ---------- */
+  function wrap(before, after, ph) {
+    var s = body.selectionStart, e = body.selectionEnd, sel = body.value.slice(s, e) || ph;
+    body.setRangeText(before + sel + after, s, e, "end");
+    body.selectionStart = s + before.length; body.selectionEnd = s + before.length + sel.length;
+    body.focus(); body.dispatchEvent(new Event("input"));
+  }
+  function line(prefix, ph) {
+    var s = body.selectionStart, e = body.selectionEnd, start = body.value.lastIndexOf("\n", s - 1) + 1;
+    var chunk = body.value.slice(start, e) || ph;
+    var out = chunk.split("\n").map(function (l) { return prefix + l; }).join("\n");
+    body.setRangeText(out, start, Math.max(e, start), "end"); body.focus(); body.dispatchEvent(new Event("input"));
+  }
+  function block(text) {
+    var s = body.selectionStart, v = body.value, lead = s > 0 && v[s - 1] !== "\n" ? "\n\n" : (s > 1 && v[s - 2] !== "\n" ? "\n" : "");
+    body.setRangeText(lead + text + "\n\n", s, body.selectionEnd, "end"); body.focus(); body.dispatchEvent(new Event("input"));
+  }
+  var ACT = {
+    bold: function () { wrap("**", "**", "chữ đậm"); },
+    italic: function () { wrap("*", "*", "chữ nghiêng"); },
+    h2: function () { line("## ", "Tiêu đề nhỏ"); },
+    quote: function () { line("> ", "Một câu muốn giữ lại"); },
+    list: function () { line("- ", "Ý thứ nhất"); },
+    link: function () { wrap("[", "](https://)", "chữ hiển thị"); },
+    image: function () { block("![Mô tả ảnh]({{ '/assets/anh/' | relative_url }}ten-anh.jpg)"); },
+    hr: function () { block("---"); }
+  };
+  document.querySelectorAll(".tools button").forEach(function (b) { b.addEventListener("click", function () { ACT[b.dataset.do](); }); });
+  body.addEventListener("keydown", function (e) {
+    if (!(e.ctrlKey || e.metaKey)) return;
+    var k = e.key.toLowerCase();
+    if (k === "b") { e.preventDefault(); ACT.bold(); } else if (k === "i") { e.preventDefault(); ACT.italic(); } else if (k === "k") { e.preventDefault(); ACT.link(); }
+  });
+
+  /* ---------- xem trước ---------- */
+  function esc(s) { return s.replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; }); }
+  function render() {
+    var src = body.value.trim();
+    if (!src) { preview.innerHTML = '<p class="placeholder">Chưa có gì để xem trước.</p>'; return; }
+    if (window.marked) preview.innerHTML = window.marked.parse(src);
+    else preview.innerHTML = src.split(/\n{2,}/).map(function (p) { return "<p>" + esc(p).replace(/\n/g, "<br>") + "</p>"; }).join("");
+  }
+  function view(p) {
+    $("vWrite").setAttribute("aria-pressed", String(!p)); $("vPreview").setAttribute("aria-pressed", String(p));
+    body.hidden = p; preview.hidden = !p; if (p) render(); else { grow(body); body.focus(); }
+  }
+  $("vWrite").addEventListener("click", function () { view(false); });
+  $("vPreview").addEventListener("click", function () { view(true); });
+
+  /* ---------- đăng & cập nhật ---------- */
+  function show(html) { notice.innerHTML = html; notice.hidden = false; notice.scrollIntoView({ behavior: "smooth", block: "nearest" }); }
+  function copy(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text);
+    return new Promise(function (ok, no) {
+      var t = document.createElement("textarea"); t.value = text; t.style.position = "fixed"; t.style.opacity = "0";
+      document.body.appendChild(t); t.select();
+      try { document.execCommand("copy") ? ok() : no(); } catch (e) { no(e); } finally { t.remove(); }
+    });
+  }
+  function link(url, text) { return '<a href="' + url + '" target="_blank" rel="noopener">' + text + "</a>"; }
+
+  $("publish").addEventListener("click", function () {
+    if (!title.value.trim() || !body.value.trim()) { show("Bài viết cần có <b>tiêu đề</b> và <b>nội dung</b> trước khi đăng."); return; }
+    var text = build(), name = fileName();
+    if (editing) {
+      var editUrl = GH + "/edit/" + BRANCH + "/" + name;
+      copy(text).then(function () {
+        window.open(editUrl, "_blank", "noopener");
+        show("<b>Đã chép nội dung bài.</b> Ở trang GitHub vừa mở:<ol><li>Bấm vào ô soạn thảo, nhấn <b>Ctrl + A</b> rồi <b>Ctrl + V</b> (trên Mac: ⌘A, ⌘V).</li><li>Bấm <b>Commit changes</b>.</li></ol>Nếu trang chưa mở, " + link(editUrl, "bấm vào đây") + ".");
+      }, function () { download(); show("Trình duyệt không cho chép tự động, nên mình đã tải file về máy. Mở " + link(editUrl, "trang sửa trên GitHub") + ", dán nội dung file vào rồi bấm <b>Commit changes</b>."); });
+      return;
+    }
+    var newUrl = GH + "/new/" + BRANCH + "?filename=" + encodeURIComponent(name);
+    var full = newUrl + "&value=" + encodeURIComponent(text);
+    if (full.length <= 7000) {
+      window.open(full, "_blank", "noopener");
+      show("<b>Gần xong rồi.</b> Ở trang GitHub vừa mở, kiểm tra lại rồi bấm <b>Commit changes</b>. Khoảng 1–2 phút sau bài sẽ có trên blog.<br>Nếu trang chưa mở, " + link(full, "bấm vào đây") + ".");
+    } else {
+      copy(text).then(function () {
+        window.open(newUrl, "_blank", "noopener");
+        show("<b>Bài khá dài nên mình đã chép sẵn nội dung.</b> Ở trang GitHub vừa mở:<ol><li>Bấm vào ô soạn thảo, nhấn <b>Ctrl + V</b> (trên Mac: ⌘V).</li><li>Bấm <b>Commit changes</b>.</li></ol>Nếu trang chưa mở, " + link(newUrl, "bấm vào đây") + ".");
+      }, function () { download(); show("Trình duyệt không cho chép tự động, nên mình đã tải file về máy. Mở " + link(newUrl, "trang tạo bài trên GitHub") + ", dán nội dung file vào rồi bấm <b>Commit changes</b>."); });
+    }
+  });
+
+  function download() {
+    var a = document.createElement("a"), n = fileName().replace("_posts/", "");
+    a.href = URL.createObjectURL(new Blob([build()], { type: "text/markdown;charset=utf-8" })); a.download = n;
+    document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+  $("download").addEventListener("click", download);
+
+  /* ---------- bài đã đăng ---------- */
+  function parse(md) {
+    var m = md.match(/^---\s*\n([\s\S]*?)\n---\s*\n?([\s\S]*)$/), meta = {};
+    if (!m) return { meta: meta, body: md };
+    m[1].split("\n").forEach(function (l) {
+      var k = l.match(/^(\w+):\s*(.*)$/); if (!k) return;
+      var v = k[2].trim();
+      if (/^".*"$/.test(v)) { try { v = JSON.parse(v); } catch (e) { v = v.slice(1, -1); } }
+      else if (/^'.*'$/.test(v)) v = v.slice(1, -1).replace(/''/g, "'");
+      meta[k[1]] = v;
+    });
+    return { meta: meta, body: m[2].replace(/^\n+/, "") };
+  }
+  function editPost(p) {
+    if ((title.value || body.value) && !editing && !confirm("Mở bài này sẽ thay nội dung đang soạn. Tiếp tục?")) return;
+    say("Đang mở bài…");
+    fetch("https://raw.githubusercontent.com/" + REPO + "/" + BRANCH + "/" + p.path, { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw 0; return r.text(); })
+      .then(function (md) {
+        var x = parse(md), d = x.meta.date ? new Date(x.meta.date.replace(" ", "T").replace(/ ?([+-]\d\d)(\d\d)$/, "$1:$2")) : new Date(p.date);
+        editing = p.path; title.value = x.meta.title || p.title; desc.value = x.meta.description || ""; body.value = x.body;
+        date.value = localInput(isNaN(d) ? new Date(p.date) : d);
+        [title, desc, body].forEach(grow); view(false); refresh(); save(); notice.hidden = true;
+        say("Đã mở bài"); window.scrollTo({ top: 0, behavior: "smooth" });
+      })
+      .catch(function () { say(""); window.open(GH + "/edit/" + BRANCH + "/" + p.path, "_blank", "noopener"); });
+  }
+  var list = $("postList");
+  if (!POSTS.length) list.innerHTML = '<li><span class="t"><small>Chưa có bài nào.</small></span></li>';
+  POSTS.forEach(function (p) {
+    var li = document.createElement("li");
+    var t = document.createElement("span"); t.className = "t";
+    var a = document.createElement("a"); a.href = p.url; a.textContent = p.title;
+    var s = document.createElement("small"); s.textContent = p.date.split("-").reverse().join("/");
+    t.append(a, s);
+    var links = document.createElement("span"); links.className = "links";
+    var ed = document.createElement("button"); ed.type = "button"; ed.className = "ghost"; ed.textContent = "Sửa";
+    ed.addEventListener("click", function () { editPost(p); });
+    var del = document.createElement("a"); del.className = "ghost"; del.textContent = "Xoá"; del.target = "_blank"; del.rel = "noopener";
+    del.href = GH + "/delete/" + BRANCH + "/" + p.path;
+    links.append(ed, del); li.append(t, links); list.appendChild(li);
+  });
+
+  load();
+})();
+</script>
